@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # setup-uvはv8以降メジャータグ（v10等）を提供していないため完全な
       # コミットSHAで固定する。併せてタグ付け替えによるサプライチェーン
@@ -78,7 +78,7 @@ jobs:
     needs: lint-and-type-check
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install uv
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
