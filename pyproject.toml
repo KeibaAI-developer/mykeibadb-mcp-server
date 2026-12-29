@@ -24,6 +24,7 @@ classifiers = [
 dependencies = [
     # MCP SDK 2.0で mcp.server.fastmcp が廃止されたため2.0を除外する
     "mcp[cli]>=1.1.0,<2.0.0",
+    "keiba-domain",
     "mykeibadb-python",
     "python-dotenv>=1.0.0",
     "uvicorn>=0.30.0",
@@ -142,4 +143,6 @@ exclude_lines = [
 ]
 
 [tool.uv.sources]
+# mykeibadb-pythonはKeibaAIのワークスペース経由でkeiba-domainを編集可能として参照するため、合わせる
+keiba-domain = { path = "../../utils/keiba-domain", editable = true }
 mykeibadb-python = { path = "../mykeibadb-python" }

@@ -51,7 +51,8 @@ jobs:
           uv venv --python 3.12
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
-      - name: Install mykeibadb-python
+      # keiba-domainとmykeibadb-pythonはPyPIに無いため、依存の順に先に入れる。
+      - name: Install KeibaAI libraries
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
         run: |
@@ -59,11 +60,12 @@ jobs:
             printf 'machine github.com\nlogin x-access-token\npassword %s\n' "$GH_PAT" > "$HOME/.netrc"
             chmod 600 "$HOME/.netrc"
           fi
+          uv pip install "git+https://github.com/KeibaAI-developer/keiba-domain.git@develop"
           uv pip install "git+https://github.com/KeibaAI-developer/mykeibadb-python.git@develop"
           rm -f "$HOME/.netrc"
 
       # --no-sources で [tool.uv.sources] を無視する。ローカル開発用に
-      # mykeibadb-python を隣のディレクトリへ向けているが、CIには存在しない。
+      # keiba-domain と mykeibadb-python を手元のディレクトリへ向けているが、CIには存在しない。
       - name: Install dependencies
         run: uv pip install --no-sources -e ".[dev]"
 
@@ -93,7 +95,8 @@ jobs:
           uv venv --python 3.12
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
-      - name: Install mykeibadb-python
+      # keiba-domainとmykeibadb-pythonはPyPIに無いため、依存の順に先に入れる。
+      - name: Install KeibaAI libraries
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
         run: |
@@ -101,11 +104,12 @@ jobs:
             printf 'machine github.com\nlogin x-access-token\npassword %s\n' "$GH_PAT" > "$HOME/.netrc"
             chmod 600 "$HOME/.netrc"
           fi
+          uv pip install "git+https://github.com/KeibaAI-developer/keiba-domain.git@develop"
           uv pip install "git+https://github.com/KeibaAI-developer/mykeibadb-python.git@develop"
           rm -f "$HOME/.netrc"
 
       # --no-sources で [tool.uv.sources] を無視する。ローカル開発用に
-      # mykeibadb-python を隣のディレクトリへ向けているが、CIには存在しない。
+      # keiba-domain と mykeibadb-python を手元のディレクトリへ向けているが、CIには存在しない。
       - name: Install dependencies
         run: uv pip install --no-sources -e ".[dev]"
 
