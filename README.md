@@ -18,7 +18,7 @@ SQLを書く必要はありません。日本語で質問すれば、過去の�
 ## 前提条件
 
 - **JRA-VAN DataLab** の契約とデータ取得済みのPostgreSQLが必要です
-- **mykeibadb-python**（データアクセスライブラリ）がインストール済みであること
+- **mykeibadb-python**（データアクセスライブラリ）と **keiba-domain**（競馬のコード定義）を取得済みであること
 - Python 3.12 以上 / [uv](https://github.com/astral-sh/uv) がインストール済みであること
 
 ---
@@ -31,6 +31,13 @@ SQLを書く必要はありません。日本語で質問すれば、過去の�
 git clone https://github.com/KeibaAI-developer/mykeibadb-mcp-server.git
 cd mykeibadb-mcp-server
 ```
+
+mykeibadb-pythonとkeiba-domainは、`pyproject.toml` の `[tool.uv.sources]` に書いた相対パスに置きます。
+
+| ライブラリ | 本リポジトリからの相対パス |
+| --- | --- |
+| mykeibadb-python | `../mykeibadb-python` |
+| keiba-domain | `../../utils/keiba-domain` |
 
 ### Step 2: 依存パッケージをインストール
 
@@ -186,7 +193,7 @@ uv run python -m mykeibadb_mcp_server.server --sse
 
 | ツール名 | 説明 | 主なパラメータ |
 |---------|------|--------------|
-| `tool_analyze_chakudo` | 馬×レースを条件で絞り込み、指定軸でグループ別の着度数・勝率・複勝率・回収率を集計 | `filters`, `condition`, `group_by` |
+| `tool_analyze_chakudo` | 馬×レースを条件で絞り込み、指定軸でグループ別の着度数・勝率・複勝率・回収率を集計。<br>競走中止と失格は着外に数え、出走取消と除外は出走数に含めない | `filters`, `condition`, `group_by` |
 | `tool_get_uma_rekisen` | 馬名で過去の戦績一覧を取得 | `uma_name`, `year_from` |
 
 ### 汎用クエリ

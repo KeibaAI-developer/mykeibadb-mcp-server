@@ -527,6 +527,9 @@ def tool_analyze_chakudo(
 ) -> dict[str, Any]:
     """馬×レースを条件で絞り込み、指定軸でグループ別の着度数・勝率・複勝率・回収率を集計する。
 
+    競走中止と失格の出走は着外（chakugai）に数える。
+    出走取消・発走除外・競走除外の出走は、出走数（total）に含めない。
+
     Args:
         filters (list[dict[str, Any]] | None): エントリフィルタの配列。各要素は type で種別を指定:
             - {"type": "race_col", "column": "u.wakuban", "values": [...],
